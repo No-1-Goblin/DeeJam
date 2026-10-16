@@ -5,7 +5,7 @@
 #include "InputHandler.h"
 #include "LevelHandler.h"
 #include "AudioHandler.h"
-#include "Level.h"
+#include "GameplayLevel.h"
 
 // Level count
 const int levelCount = 10;
@@ -61,8 +61,8 @@ int main(void) {
 	InputHandler inputHandler;
     LevelHandler levelHandler;
 	// Load the level
-    //levelHandler.setCurrentLevel(new LevelSelect(&levelHandler));
-    //levelHandler.getCurrentLevel()->load();
+    levelHandler.setCurrentLevel(new GameplayLevel(&levelHandler));
+    levelHandler.getCurrentLevel()->load();
 	
 	while(pmMainLoop()) {
 		// Increment frame counter

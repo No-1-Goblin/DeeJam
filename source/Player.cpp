@@ -22,9 +22,10 @@ void Player::unload() {
 }
 
 void Player::handleInput(InputHandler& inputHandler) {
-    
+    moveVector.x = ((inputHandler.getKeysThisFrame() & KEY_LEFT) ? -1 : 0) + ((inputHandler.getKeysThisFrame() & KEY_RIGHT) ? 1 : 0);
+    moveVector.y = ((inputHandler.getKeysThisFrame() & KEY_UP) ? -1 : 0) + ((inputHandler.getKeysThisFrame() & KEY_DOWN) ? 1 : 0);
 }
 
 void Player::update() {
-    
+    position248 = position248 + moveVector * speed248;
 }

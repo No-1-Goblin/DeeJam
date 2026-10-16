@@ -21,4 +21,5 @@ class Player : public Sprite {
         int textureID = -1;
         Tilemap* levelMap;
         int speed248 = 384;
+        Vector2i moveVector;
 };
