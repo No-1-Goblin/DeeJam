@@ -12,6 +12,7 @@ void GameplayLevel::load() {
     topScreenMap.loadData("in_game_top_screen", (u16*)icePal, (u8*)iceBitmap);
     bottomScreenMap.loadData("in_game_top_screen", (u16*)icePal, (u8*)iceBitmap);
     player.load(&bottomScreenMap);
+    camera.setFollowBox(player.getCollisionBox());
 }
 
 void GameplayLevel::unload() {
@@ -26,6 +27,7 @@ void GameplayLevel::handleInput(InputHandler &input) {
 
 void GameplayLevel::update(int frame) {
     player.update();
+    camera.updateRenderBounds();
 }
 
 void GameplayLevel::renderTopScreen() {
@@ -33,6 +35,6 @@ void GameplayLevel::renderTopScreen() {
 }
 
 void GameplayLevel::renderBottomScreen() {
-    bottomScreenMap.render();
-    player.render();
+    bottomScreenMap.render(&camera);
+    player.render(&camera);
 }

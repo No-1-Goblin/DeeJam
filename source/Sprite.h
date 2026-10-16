@@ -3,6 +3,7 @@
 #include <nds.h>
 #include <gl2d.h>
 #include "Vector2i.h"
+#include "Camera.h"
 
 class Sprite {
     public:
@@ -10,6 +11,7 @@ class Sprite {
         ~Sprite();
         void setTexture(glImage* newTexture);
         void render();
+        void render(Camera* camera);
         void setPositionRaw(Vector2i rawPosition);
         void setPosition248(Vector2i pos248);
         void setFlipped(GL_FLIP_MODE flipMode);

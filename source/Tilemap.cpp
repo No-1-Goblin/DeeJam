@@ -88,6 +88,23 @@ void Tilemap::render() {
     }
 }
 
+void Tilemap::render(Camera* camera) {
+    Vector2i renderOffset(camera->getRenderBounds().left % tileSizeX, camera->getRenderBounds().top % tileSizeY);
+    Vector2i renderCount(256 / tileSizeX + 1, 192 / tileSizeY + 1);
+    Vector2i renderBegin(camera->getRenderBounds().left / tileSizeX, camera->getRenderBounds().top / tileSizeY);
+    for (int y = 0; y < renderCount.y; y++) {
+        for (int x = 0; x < renderCount.x; x++) {
+            // Make sure we're within bounds
+            if (x + renderBegin.x >= 0 && x + renderBegin.x < mapSizeX && y + renderBegin.y >= 0 && y + renderBegin.y < mapSizeY) {
+                // -1 indicates no data, so don't render anything there
+                if (tiles[y + renderBegin.y][x + renderBegin.x] >= 0) {
+                    glSprite(x * tileSizeX - renderOffset.x, y * tileSizeY - renderOffset.y, GL_FLIP_NONE, &textures.data()[tiles[y + renderBegin.y][x + renderBegin.x]]);
+                }
+            }
+        }
+    }
+}
+
 Vector2i Tilemap::worldSpaceToTilePos(int x, int y) {
     if (tileSizeX <= 0 || tileSizeY <= 0) {
         return Vector2i(-1, -1);

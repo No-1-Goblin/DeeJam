@@ -5,6 +5,7 @@
 #include <string>
 #include "Vector2i.h"
 #include "TextureHelpers.h"
+#include "Camera.h"
 #include <nds.h>
 
 struct Tilemap {
@@ -25,6 +26,7 @@ struct Tilemap {
     bool loadData(std::string filePath, u16* palette, u8* texture);
     void unloadData();
     void render();
+    void render(Camera* camera);
     Vector2i worldSpaceToTilePos(Vector2i worldSpacePos) { return worldSpaceToTilePos(worldSpacePos.x, worldSpacePos.y); };
     Vector2i worldSpaceToTilePos(int x, int y);
     Vector2i tilePosToWorldSpace(Vector2i tilePos) { return tilePosToWorldSpace(tilePos.x, tilePos.y); };

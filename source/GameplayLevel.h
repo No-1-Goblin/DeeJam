@@ -4,6 +4,7 @@
 #include "Tilemap.h"
 #include "Sprite.h"
 #include "Player.h"
+#include "Camera.h"
 
 // GRIT generated files
 // Will show as error because they're generated at compile time
@@ -25,4 +26,5 @@ class GameplayLevel : public Level {
         Player player;
         Tilemap topScreenMap;
         Tilemap bottomScreenMap;
+        Camera camera;
 };
