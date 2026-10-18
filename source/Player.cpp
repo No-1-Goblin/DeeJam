@@ -45,7 +45,7 @@ void Player::handleMovement() {
             position248.x = (position248.x / tileSizeX) * tileSizeX;
         }
     }
-    position248.y = position248.y + moveVector.y * ((moveVector.x  == 0) ? speed248 : ((speed248 * 181) >> 8));
+    position248.y = position248.y + moveVector.y * ((oldPos.x == position248.x) ? speed248 : ((speed248 * 181) >> 8));
     if (levelMap->checkCollisionAtWorldSpace(getPositionRaw()) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x, getPositionRaw().y + collisionBox.height - 1) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y + collisionBox.height - 1)) {
         int tileSizeY = levelMap->tileSizeY << 8;
         if (moveVector.y == -1) {
@@ -53,6 +53,19 @@ void Player::handleMovement() {
         }
         else if (moveVector.y == 1) {
             position248.y = (position248.y / tileSizeY) * tileSizeY;
+        }
+    }
+    if (oldPos.y == position248.y) {
+        position248.x = oldPos.x;
+        position248.x = position248.x + moveVector.x * speed248;
+        if (levelMap->checkCollisionAtWorldSpace(getPositionRaw()) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x, getPositionRaw().y + collisionBox.height - 1) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y + collisionBox.height - 1)) {
+            int tileSizeX = levelMap->tileSizeX << 8;
+            if (moveVector.x == -1) {
+                position248.x = ((position248.x + tileSizeX - 1) / tileSizeX) * tileSizeX;
+            }
+            else if (moveVector.x == 1) {
+                position248.x = (position248.x / tileSizeX) * tileSizeX;
+            }
         }
     }
     Vector2i positionRaw = getPositionRaw();
