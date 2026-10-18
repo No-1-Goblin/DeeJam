@@ -27,7 +27,7 @@ void Jam::setDirection(Vector2i direction) {
     velocity.y = velocity.y / 256;
 }
 
-bool Jam::update(Tilemap* levelMap) {
+bool Jam::update(Tilemap* levelMap, ZombieManager* zombieManager) {
     angle += rotateSpeed;
     position248 = position248 + velocity;
     Vector2i positionRaw = getPositionRaw();
@@ -35,6 +35,13 @@ bool Jam::update(Tilemap* levelMap) {
     collisionBox.top = positionRaw.y;
     if (levelMap->checkCollisionAtWorldSpace(positionRaw) || levelMap->checkCollisionAtWorldSpace(positionRaw.x + collisionBox.width - 1, positionRaw.y) || levelMap->checkCollisionAtWorldSpace(positionRaw.x, positionRaw.y + collisionBox.height - 1) || levelMap->checkCollisionAtWorldSpace(positionRaw.x + collisionBox.width - 1, positionRaw.y + collisionBox.height - 1)) {
         return true;
+    }
+    std::vector<Zombie>* spawnedZombies = zombieManager->getSpawnedZombies();
+    for (int i = 0; i < spawnedZombies->size(); i++) {
+        if (collisionBox.checkCollision(*spawnedZombies->at(i).getCollisionBox())) {
+            spawnedZombies->at(i).damage(damage);
+            return true;
+        }
     }
     return false;
 }

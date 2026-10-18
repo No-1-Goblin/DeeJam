@@ -4,6 +4,7 @@
 #include <vector>
 #include "InputHandler.h"
 #include "Player.h"
+#include "ZombieManager.h"
 
 #include "jam_sprite.h"
 
@@ -11,7 +12,8 @@ class JamManager {
     public:
         JamManager();
         ~JamManager();
-        void load(Player* player, Tilemap* levelMap);
+        void load(Player* player, Tilemap* levelMap, ZombieManager* zombieManager);
+        void unload();
         void handleInput(InputHandler &inputHandler);
         void update();
         void render(Camera &camera);
@@ -19,6 +21,7 @@ class JamManager {
     protected:
         Player* player;
         Tilemap* levelMap;
+        ZombieManager* zombieManager;
         int textureID;
         glImage jamTexture;
         std::vector<Jam> spawnedJams;

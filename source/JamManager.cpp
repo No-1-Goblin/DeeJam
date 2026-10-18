@@ -8,10 +8,18 @@ JamManager::~JamManager() {
 
 }
 
-void JamManager::load(Player* player, Tilemap* levelMap) {
+void JamManager::load(Player* player, Tilemap* levelMap, ZombieManager* zombieManager) {
     this->player = player;
     this->levelMap = levelMap;
+    this->zombieManager = zombieManager;
     textureID = glLoadTileSet(&jamTexture, 8, 8, 8, 8, GL_RGB256, TEXTURE_SIZE_8, TEXTURE_SIZE_8, GL_TEXTURE_WRAP_S|GL_TEXTURE_WRAP_T|TEXGEN_OFF|GL_TEXTURE_COLOR0_TRANSPARENT, jam_spritePalLen, (u16*)jam_spritePal, (u8*)jam_spriteBitmap);
+}
+
+void JamManager::unload() {
+    if (textureID != -1) {
+        glDeleteTextures(1, &textureID);
+    }
+    textureID = -1;
 }
 
 void JamManager::handleInput(InputHandler &inputHandler) {
@@ -26,7 +34,7 @@ void JamManager::handleInput(InputHandler &inputHandler) {
 
 void JamManager::update() {
     for (int i = 0; i < spawnedJams.size(); i++) {
-        if (spawnedJams[i].update(levelMap)) {
+        if (spawnedJams[i].update(levelMap, zombieManager)) {
             spawnedJams.erase(spawnedJams.begin() + i);
             i--;
         }

@@ -13,13 +13,16 @@ void GameplayLevel::load() {
     bottomScreenMap.loadData("level_10", (u16*)level_tilesPal, (u8*)level_tilesBitmap);
     player.load(&bottomScreenMap);
     player.setPositionRaw(Vector2i(16 * 7, 16 * 5));
-    jamManager.load(&player, &bottomScreenMap);
+    jamManager.load(&player, &bottomScreenMap, &zombieManager);
+    zombieManager.load(&player, &bottomScreenMap);
     camera.setFollowBox(player.getCollisionBox());
 }
 
 void GameplayLevel::unload() {
     topScreenMap.unloadData();
     bottomScreenMap.unloadData();
+    jamManager.unload();
+    zombieManager.unload();
     player.unload();
 }
 
@@ -29,8 +32,10 @@ void GameplayLevel::handleInput(InputHandler &input) {
 }
 
 void GameplayLevel::update(int frame) {
-    player.update();
+    if (!player.update())
+        levelHandler->loadLevel(new GameplayLevel(levelHandler));
     jamManager.update();
+    zombieManager.update();
     camera.updateRenderBounds();
 }
 
@@ -41,6 +46,7 @@ void GameplayLevel::renderTopScreen() {
 void GameplayLevel::renderBottomScreen() {
     bottomScreenMap.render(camera);
     jamManager.render(camera);
+    zombieManager.render(camera);
     player.render(camera);
     bottomScreenMap.renderDarkness(camera);
 }

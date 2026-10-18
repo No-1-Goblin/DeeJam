@@ -15,8 +15,9 @@ class Player : public Sprite {
         ~Player();
         void load(Tilemap* tilemap);
         void handleInput(InputHandler& inputHandler);
-        void update();
+        bool update();
         void unload();
+        void damage(int damage) {if (immunityFrames == 0) {health -= damage; immunityFrames = 60;}};
         BoundingBox* getCollisionBox() {return &collisionBox;};
 
     protected:
@@ -29,4 +30,6 @@ class Player : public Sprite {
         void handleMovement();
         void revealTiles();
         void handleCollision();
+        int health = 100;
+        int immunityFrames = 60;
 };

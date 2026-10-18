@@ -2,6 +2,7 @@
 
 #include "Sprite.h"
 #include "Tilemap.h"
+#include "ZombieManager.h"
 #include <cmath>
 
 class Jam : public Sprite {
@@ -9,7 +10,7 @@ class Jam : public Sprite {
         Jam();
         ~Jam();
         void load(glImage* jamTexture);
-        bool update(Tilemap* levelMap);
+        bool update(Tilemap* levelMap, ZombieManager* zombieManager);
         void setDirection(Vector2i direction);
         void render(Camera &camera);
     protected:
@@ -18,4 +19,5 @@ class Jam : public Sprite {
         Vector2i velocity;
         int speed248 = 512;
         BoundingBox collisionBox;
+        int damage = 30;
 };

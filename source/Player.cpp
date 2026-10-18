@@ -28,9 +28,12 @@ void Player::handleInput(InputHandler& inputHandler) {
     moveVector.y = ((inputHandler.getKeysThisFrame() & KEY_UP) ? -1 : 0) + ((inputHandler.getKeysThisFrame() & KEY_DOWN) ? 1 : 0);
 }
 
-void Player::update() {
+bool Player::update() {
     handleMovement();
     revealTiles();
+    if (immunityFrames > 0)
+        immunityFrames--;
+    return (health > 0);
 }
 
 void Player::handleMovement() {
