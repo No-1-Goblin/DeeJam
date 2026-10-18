@@ -19,11 +19,11 @@ void Sprite::render() {
     }
 }
 
-void Sprite::render(Camera* camera) {
+void Sprite::render(Camera &camera) {
     if (texture != nullptr) {
         Vector2i renderPos = getPositionRaw();
-        renderPos.x -= camera->getRenderBounds().left;
-        renderPos.y -= camera->getRenderBounds().top;
+        renderPos.x -= camera.getRenderBounds().left;
+        renderPos.y -= camera.getRenderBounds().top;
         glSprite(renderPos.x, renderPos.y, flipped, texture);
     }
 }

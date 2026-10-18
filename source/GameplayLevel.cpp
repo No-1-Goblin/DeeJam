@@ -13,6 +13,7 @@ void GameplayLevel::load() {
     bottomScreenMap.loadData("level_10", (u16*)level_tilesPal, (u8*)level_tilesBitmap);
     player.load(&bottomScreenMap);
     player.setPositionRaw(Vector2i(16 * 7, 16 * 5));
+    jamManager.load(&player, &bottomScreenMap);
     camera.setFollowBox(player.getCollisionBox());
 }
 
@@ -24,10 +25,12 @@ void GameplayLevel::unload() {
 
 void GameplayLevel::handleInput(InputHandler &input) {
     player.handleInput(input);
+    jamManager.handleInput(input);
 }
 
 void GameplayLevel::update(int frame) {
     player.update();
+    jamManager.update();
     camera.updateRenderBounds();
 }
 
@@ -36,7 +39,8 @@ void GameplayLevel::renderTopScreen() {
 }
 
 void GameplayLevel::renderBottomScreen() {
-    bottomScreenMap.render(&camera);
-    player.render(&camera);
-    bottomScreenMap.renderDarkness(&camera);
+    bottomScreenMap.render(camera);
+    jamManager.render(camera);
+    player.render(camera);
+    bottomScreenMap.renderDarkness(camera);
 }

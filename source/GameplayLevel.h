@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Camera.h"
 #include "RevealableTilemap.h"
+#include "JamManager.h"
 
 // GRIT generated files
 // Will show as error because they're generated at compile time
@@ -28,4 +29,5 @@ class GameplayLevel : public Level {
         Tilemap topScreenMap;
         RevealableTilemap bottomScreenMap;
         Camera camera;
+        JamManager jamManager;
 };

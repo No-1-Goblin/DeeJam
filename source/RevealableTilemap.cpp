@@ -37,10 +37,10 @@ void RevealableTilemap::renderDarkness() {
     }
 }
 
-void RevealableTilemap::renderDarkness(Camera* camera) {
-    Vector2i renderOffset(camera->getRenderBounds().left % tileSizeX, camera->getRenderBounds().top % tileSizeY);
+void RevealableTilemap::renderDarkness(Camera &camera) {
+    Vector2i renderOffset(camera.getRenderBounds().left % tileSizeX, camera.getRenderBounds().top % tileSizeY);
     Vector2i renderCount(256 / tileSizeX + 1, 192 / tileSizeY + 1);
-    Vector2i renderBegin(camera->getRenderBounds().left / tileSizeX, camera->getRenderBounds().top / tileSizeY);
+    Vector2i renderBegin(camera.getRenderBounds().left / tileSizeX, camera.getRenderBounds().top / tileSizeY);
     for (int y = 0; y < renderCount.y; y++) {
         for (int x = 0; x < renderCount.x; x++) {
             // Make sure we're within bounds

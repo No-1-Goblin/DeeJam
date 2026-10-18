@@ -7,7 +7,7 @@ class RevealableTilemap : public Tilemap {
         bool loadData(std::string filePath, u16* palette, u8* texture);
         void unloadData();
         void renderDarkness();
-        void renderDarkness(Camera* camera);
+        void renderDarkness(Camera &camera);
         void revealTile(int tileX, int tileY);
         void revealTile(Vector2i tilePos);
         void revealTileAtWorldPosition(int worldPosX, int worldPosY);
