@@ -22,7 +22,7 @@ class JamManager {
         Player* player;
         Tilemap* levelMap;
         ZombieManager* zombieManager;
-        int textureID;
+        int textureID = -1;
         glImage jamTexture;
         std::vector<Jam> spawnedJams;
 };

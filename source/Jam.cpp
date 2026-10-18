@@ -28,6 +28,9 @@ void Jam::setDirection(Vector2i direction) {
 }
 
 bool Jam::update(Tilemap* levelMap, ZombieManager* zombieManager) {
+    lifetime--;
+    if (lifetime == 0)
+        return true;
     angle += rotateSpeed;
     position248 = position248 + velocity;
     Vector2i positionRaw = getPositionRaw();

@@ -16,5 +16,6 @@ class RevealableTilemap : public Tilemap {
         int getDarknesslevel() {return darknessLevel;};
     protected:
         std::vector<std::vector<bool>> revealedTiles;
-        int darknessLevel = 25;
+        int darknessLevel = 29;
+        int revealedLevel = 20;
 };

@@ -10,8 +10,9 @@ Player::~Player() {
 
 void Player::load(Tilemap* tilemap) {
     levelMap = tilemap;
-    textureID = glLoadTileSet(&playerTexture, 16, 16, 16, 16, GL_RGB256, TEXTURE_SIZE_16, TEXTURE_SIZE_16, GL_TEXTURE_WRAP_S|GL_TEXTURE_WRAP_T|TEXGEN_OFF|GL_TEXTURE_COLOR0_TRANSPARENT, player_spritePalLen, (u16*)player_spritePal, (u8*)player_spriteBitmap);
-    texture = &playerTexture;
+    playerTexture.resize(4);
+    textureID = glLoadTileSet(playerTexture.data(), 16, 16, 32, 32, GL_RGB256, TEXTURE_SIZE_32, TEXTURE_SIZE_32, GL_TEXTURE_WRAP_S|GL_TEXTURE_WRAP_T|TEXGEN_OFF|GL_TEXTURE_COLOR0_TRANSPARENT, player_spritePalLen, (u16*)player_spritePal, (u8*)player_spriteBitmap);
+    texture = &playerTexture[0];
     collisionBox.width = 16;
     collisionBox.height = 16;
 }
@@ -26,6 +27,31 @@ void Player::unload() {
 void Player::handleInput(InputHandler& inputHandler) {
     moveVector.x = ((inputHandler.getKeysThisFrame() & KEY_LEFT) ? -1 : 0) + ((inputHandler.getKeysThisFrame() & KEY_RIGHT) ? 1 : 0);
     moveVector.y = ((inputHandler.getKeysThisFrame() & KEY_UP) ? -1 : 0) + ((inputHandler.getKeysThisFrame() & KEY_DOWN) ? 1 : 0);
+    if (moveVector.x == 0 && moveVector.y == -1) {
+        texture = &playerTexture[0];
+        flipped = GL_FLIP_NONE;
+    } else if (moveVector.x == 0 && moveVector.y == 1) {
+        texture = &playerTexture[0];
+        flipped = GL_FLIP_V;
+    } else if (moveVector.x == 1 && moveVector.y == -1) {
+        texture = &playerTexture[1];
+        flipped = GL_FLIP_NONE;
+    } else if (moveVector.x == 1 && moveVector.y == 1) {
+        texture = &playerTexture[3];
+        flipped = GL_FLIP_NONE;
+    } else if (moveVector.x == -1 && moveVector.y == 0) {
+        texture = &playerTexture[2];
+        flipped = GL_FLIP_H;
+    } else if (moveVector.x == 1 && moveVector.y == 0) {
+        texture = &playerTexture[2];
+        flipped = GL_FLIP_NONE;
+    } else if (moveVector.x == -1 && moveVector.y == -1) {
+        texture = &playerTexture[1];
+        flipped = GL_FLIP_H;
+    } else if (moveVector.x == -1 && moveVector.y == 1) {
+        texture = &playerTexture[3];
+        flipped = GL_FLIP_H;
+    }
 }
 
 bool Player::update() {

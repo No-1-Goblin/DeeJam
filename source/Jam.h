@@ -20,4 +20,5 @@ class Jam : public Sprite {
         int speed248 = 512;
         BoundingBox collisionBox;
         int damage = 30;
+        int lifetime = 120;
 };

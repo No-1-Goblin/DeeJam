@@ -8,11 +8,14 @@
 #include "RevealableTilemap.h"
 #include "JamManager.h"
 #include "ZombieManager.h"
+#include "TextDisplay.h"
+#include "Font.h"
 
 // GRIT generated files
 // Will show as error because they're generated at compile time
-#include "level_tiles.h"
-#include "ice.h"
+#include "forest_tiles.h"
+#include "night_sky.h"
+#include "heart_sprite.h"
 #include "font16x16.h"
 
 class GameplayLevel : public Level {
@@ -32,4 +35,9 @@ class GameplayLevel : public Level {
         Camera camera;
         JamManager jamManager;
         ZombieManager zombieManager;
+        Sprite heartSprite;
+        glImage heartTexture;
+        int heartTextureID = -1;
+        TextDisplay healthDisplay;
+        Font font16x;
 };

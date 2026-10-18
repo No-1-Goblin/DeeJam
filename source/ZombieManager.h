@@ -18,7 +18,7 @@ class ZombieManager {
     protected:
         Player* player;
         Tilemap* levelMap;
-        int textureID;
+        int textureID = -1;
         glImage zombieTexture;
         std::vector<Zombie> spawnedZombies;
 };

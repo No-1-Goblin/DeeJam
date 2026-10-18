@@ -9,3 +9,6 @@
 
 #include pal
 -p
+
+# Set transparent colour to FF00FF
+-gTFF00FF

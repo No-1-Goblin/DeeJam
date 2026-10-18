@@ -23,6 +23,7 @@ bool Zombie::update(Tilemap* levelMap, Player* player) {
     if (sqrMagnitude < aggroRange * aggroRange)
         aggressive = true;
     if (aggressive || bounceTimer > 0) {
+        angle = (static_cast<int>(std::atan2(moveVector.y, moveVector.x) * 256) * 32768 / (static_cast<int>(6.28318530718 * 256))) & 32767;
         if (bounceTimer > 0) {
             bounceTimer--;
             moveVector = bounceVector;
@@ -77,11 +78,16 @@ bool Zombie::update(Tilemap* levelMap, Player* player) {
     if (collisionBox.checkCollision(*player->getCollisionBox())) {
         bounceTimer = 30;
         bounceVector = collisionBox.getCentre() - player->getCollisionBox()->getCentre();
-        player->damage(strength);
+        player->damage(strength + rand() % 11 - 5);
     }
     return false;
 }
 
 void Zombie::render(Camera &camera) {
-    Sprite::render(camera);
+    if (texture != nullptr) {
+        Vector2i renderPos = getPositionRaw() + Vector2i(collisionBox.width / 2, collisionBox.height / 2);
+        renderPos.x -= camera.getRenderBounds().left;
+        renderPos.y -= camera.getRenderBounds().top;
+        glSpriteRotate(renderPos.x, renderPos.y, angle, flipped, texture);
+    }
 }

@@ -19,9 +19,9 @@ class Player : public Sprite {
         void unload();
         void damage(int damage) {if (immunityFrames == 0) {health -= damage; immunityFrames = 60;}};
         BoundingBox* getCollisionBox() {return &collisionBox;};
-
+        int getHealth() {return health;};
     protected:
-        glImage playerTexture;
+        std::vector<glImage> playerTexture;
         int textureID = -1;
         Tilemap* levelMap;
         int speed248 = 384;

@@ -41,15 +41,23 @@ void RevealableTilemap::renderDarkness(Camera &camera) {
     Vector2i renderOffset(camera.getRenderBounds().left % tileSizeX, camera.getRenderBounds().top % tileSizeY);
     Vector2i renderCount(256 / tileSizeX + 1, 192 / tileSizeY + 1);
     Vector2i renderBegin(camera.getRenderBounds().left / tileSizeX, camera.getRenderBounds().top / tileSizeY);
-    glPolyFmt(POLY_ALPHA(darknessLevel) | POLY_CULL_NONE | POLY_ID(3));
     for (int y = 0; y < renderCount.y; y++) {
         for (int x = 0; x < renderCount.x; x++) {
             // Make sure we're within bounds
             if (x + renderBegin.x >= 0 && x + renderBegin.x < mapSizeX && y + renderBegin.y >= 0 && y + renderBegin.y < mapSizeY) {
                 // True is revealed, so we only render darkness on false
                 if (!revealedTiles[y + renderBegin.y][x + renderBegin.x]) {
+                    glPolyFmt(POLY_ALPHA(darknessLevel) | POLY_CULL_NONE | POLY_ID(3));
                     glBoxFilled(x * tileSizeX - renderOffset.x, y * tileSizeY - renderOffset.y, (x + 1) * tileSizeX - renderOffset.x, (y + 1) * tileSizeY - renderOffset.y, RGB15(0, 0, 0));
                 }
+                else {
+                    glPolyFmt(POLY_ALPHA(revealedLevel) | POLY_CULL_NONE | POLY_ID(3));
+                    glBoxFilled(x * tileSizeX - renderOffset.x, y * tileSizeY - renderOffset.y, (x + 1) * tileSizeX - renderOffset.x, (y + 1) * tileSizeY - renderOffset.y, RGB15(0, 0, 0));
+                }
+            }
+            else {
+                glPolyFmt(POLY_ALPHA(revealedLevel) | POLY_CULL_NONE | POLY_ID(3));
+                glBoxFilled(x * tileSizeX - renderOffset.x, y * tileSizeY - renderOffset.y, (x + 1) * tileSizeX - renderOffset.x, (y + 1) * tileSizeY - renderOffset.y, RGB15(0, 0, 0));
             }
         }
     }

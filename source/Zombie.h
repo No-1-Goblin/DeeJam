@@ -4,6 +4,7 @@
 #include "Tilemap.h"
 #include "BoundingBox.h"
 #include "Player.h"
+#include <math.h>
 
 class Zombie : public Sprite {
     public:
@@ -15,6 +16,7 @@ class Zombie : public Sprite {
         void damage(int damage) {health -= damage;};
         BoundingBox* getCollisionBox() {return &collisionBox;};
     protected:
+        int angle = 0;
         BoundingBox collisionBox;
         int speed248 = 128;
         int bounceTimer = 0;
