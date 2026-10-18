@@ -56,7 +56,7 @@ int main(void) {
 
 	// Set audio track
 	//audioHandler.setTrack("Ice_Maze");
-	//audioHandler.setPlaying(true);
+	audioHandler.setPlaying(false);
 
 	InputHandler inputHandler;
     LevelHandler levelHandler;

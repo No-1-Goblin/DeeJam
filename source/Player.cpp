@@ -29,8 +29,47 @@ void Player::handleInput(InputHandler& inputHandler) {
 }
 
 void Player::update() {
-    position248 = position248 + moveVector * speed248;
+    handleMovement();
+    revealTiles();
+}
+
+void Player::handleMovement() {
+    Vector2i oldPos = position248;
+    position248.x = position248.x + moveVector.x * ((moveVector.y  == 0) ? speed248 : ((speed248 * 181) >> 8));
+    if (levelMap->checkCollisionAtWorldSpace(getPositionRaw()) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x, getPositionRaw().y + collisionBox.height - 1) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y + collisionBox.height - 1)) {
+        int tileSizeX = levelMap->tileSizeX << 8;
+        if (moveVector.x == -1) {
+            position248.x = ((position248.x + tileSizeX - 1) / tileSizeX) * tileSizeX;
+        }
+        else if (moveVector.x == 1) {
+            position248.x = (position248.x / tileSizeX) * tileSizeX;
+        }
+    }
+    position248.y = position248.y + moveVector.y * ((moveVector.x  == 0) ? speed248 : ((speed248 * 181) >> 8));
+    if (levelMap->checkCollisionAtWorldSpace(getPositionRaw()) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x, getPositionRaw().y + collisionBox.height - 1) || levelMap->checkCollisionAtWorldSpace(getPositionRaw().x + collisionBox.width - 1, getPositionRaw().y + collisionBox.height - 1)) {
+        int tileSizeY = levelMap->tileSizeY << 8;
+        if (moveVector.y == -1) {
+            position248.y = ((position248.y + tileSizeY - 1) / tileSizeY) * tileSizeY;
+        }
+        else if (moveVector.y == 1) {
+            position248.y = (position248.y / tileSizeY) * tileSizeY;
+        }
+    }
     Vector2i positionRaw = getPositionRaw();
     collisionBox.left = positionRaw.x;
     collisionBox.top = positionRaw.y;
+}
+
+void Player::revealTiles() {
+    RevealableTilemap* revealableMap = static_cast<RevealableTilemap*>(levelMap);
+    Vector2i tilePos = revealableMap->worldSpaceToTilePos(collisionBox.getCentre());
+    for (int x = tilePos.x - 1; x <= tilePos.x + 1; x++) {
+        revealableMap->revealTile(x, tilePos.y - 2);
+        revealableMap->revealTile(x, tilePos.y + 2);
+    }
+    for (int x = tilePos.x - 2; x <= tilePos.x + 2; x++) {
+        for (int y = tilePos.y - 1; y <= tilePos.y + 1; y++) {
+            revealableMap->revealTile(x, y);
+        }
+    }
 }

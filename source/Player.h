@@ -4,6 +4,7 @@
 #include "Tilemap.h"
 #include "InputHandler.h"
 #include "BoundingBox.h"
+#include "RevealableTilemap.h"
 
 // GRIT auto generated include so will show error
 #include "player_sprite.h"
@@ -25,4 +26,7 @@ class Player : public Sprite {
         int speed248 = 384;
         Vector2i moveVector;
         BoundingBox collisionBox;
+        void handleMovement();
+        void revealTiles();
+        void handleCollision();
 };

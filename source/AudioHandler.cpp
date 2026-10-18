@@ -32,7 +32,7 @@ void AudioHandler::setTrack(std::string filePath) {
 // Originally tried a buffer approach, where larger sections of music are loaded every few frames to minimise filesystem calls, but big fread calls are too expensive compared to lots of little ones each frame
 // Called manually at the end of each frame
 mm_word AudioHandler::callbackFunction(mm_word length, mm_addr dest, mm_stream_formats format) {
-    s8* output = (s8*)dest;
+    s16* output = (s16*)dest;
     if (playing) {
         if (file) {
             size_t readTotal = 0;
@@ -48,7 +48,7 @@ mm_word AudioHandler::callbackFunction(mm_word length, mm_addr dest, mm_stream_f
         }
     } else {
         // No music playing so we play silence
-        memset(output, 0, length);
+        memset(output, 0, length * sizeof(s16));
     }
     return length;
 }
