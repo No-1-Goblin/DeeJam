@@ -53,4 +53,6 @@ class GameplayLevel : public Level {
         TextDisplay tutorialText2;
         Font font16x;
         Shop shop;
+        int fadeLevel = 31;
+        int fadeDirection = -1;
 };

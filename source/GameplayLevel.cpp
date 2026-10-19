@@ -1,4 +1,6 @@
 #include "GameplayLevel.h"
+#include "IntroLevel.h"
+#include "WinLevel.h"
 
 GameplayLevel::GameplayLevel(LevelHandler* levelHandler, GameState* state) : Level(levelHandler) {
     gameState = state;
@@ -75,76 +77,95 @@ void GameplayLevel::handleInput(InputHandler &input) {
         jamManager.handleInput(input);
     }
     if (shop.handleInput(input)) {
-        consoleDemoInit();
-        printf("You win");
-        while (true)
-            swiWaitForVBlank();
+        gameState->won = true;
+        fadeDirection = 1;
     }
 }
 
 void GameplayLevel::update(int frame) {
-    if (gameState->levelState != LevelState::SHOP) {
-        if (!player.update())
-            levelHandler->loadLevel(new GameplayLevel(levelHandler, gameState));
-        jamManager.update();
-        zombieManager.update();
-        camera.updateRenderBounds();
-        healthDisplay.setText(std::to_string(player.getHealth()));
-        juteDisplay.setText(std::to_string(gameState->juteCount));
-    }
-    if (gameState->levelState == LevelState::TUTORIALTHROWJAM) {
-        if (zombieManager.getSpawnedZombies()->size() == 0) {
-            juteManager.spawnJute(Vector2i(16 * 12 + 4, 16 * 54 + 4));
-            tutorialText.setText("COLLECT THE JUTE");
-            tutorialText2.setText("");
-            gameState->levelState = LevelState::TUTORIALCOLLECTJUTE;
+    if (fadeDirection != 1) {
+        if (gameState->levelState != LevelState::SHOP) {
+            if (!player.update())
+                fadeDirection = 1;
+            jamManager.update();
+            zombieManager.update();
+            camera.updateRenderBounds();
         }
-    } else if (gameState->levelState == LevelState::TUTORIALCOLLECTJUTE) {
-        if (gameState->juteCount != 0) {
-            tutorialText.setText("PRESS START TO");
-            tutorialText2.setText("OPEN THE SHOP");
-            gameState->levelState = LevelState::TUTORIALOPENSHOP;
-        }
-    } else if (gameState->levelState == LevelState::TUTORIALUSEMEDKIT) {
-        if (player.getHealth() != 100) {
-            tutorialText.setText("PRESS A TO");
-            tutorialText2.setText("USE A MEDKIT");
-        } else {
-            tutorialText.setText("");
-            tutorialText2.setText("");
-            gameState->levelState = LevelState::STANDARD;
-            for (int x = 14; x < 16; x++) {
-                for (int y = 51; y < 57; y++) {
-                    bottomScreenMap.tiles[y][x] = 61;
-                }
+        if (gameState->levelState == LevelState::TUTORIALTHROWJAM) {
+            if (zombieManager.getSpawnedZombies()->size() == 0) {
+                juteManager.spawnJute(Vector2i(16 * 12 + 4, 16 * 54 + 4));
+                tutorialText.setText("COLLECT THE JUTE");
+                tutorialText2.setText("");
+                gameState->levelState = LevelState::TUTORIALCOLLECTJUTE;
             }
-            zombieManager.setZombieCount(20);
+        } else if (gameState->levelState == LevelState::TUTORIALCOLLECTJUTE) {
+            if (gameState->juteCount != 0) {
+                tutorialText.setText("PRESS START TO");
+                tutorialText2.setText("OPEN THE SHOP");
+                gameState->levelState = LevelState::TUTORIALOPENSHOP;
+            }
+        } else if (gameState->levelState == LevelState::TUTORIALUSEMEDKIT) {
+            if (player.getHealth() != 100) {
+                tutorialText.setText("PRESS A TO");
+                tutorialText2.setText("USE A MEDKIT");
+            } else {
+                tutorialText.setText("");
+                tutorialText2.setText("");
+                gameState->levelState = LevelState::STANDARD;
+                for (int x = 14; x < 16; x++) {
+                    for (int y = 51; y < 57; y++) {
+                        bottomScreenMap.tiles[y][x] = 61;
+                    }
+                }
+                zombieManager.setZombieCount(20);
+            }
+        }
+    }
+    healthDisplay.setText(std::to_string(player.getHealth()));
+    juteDisplay.setText(std::to_string(gameState->juteCount));
+    fadeLevel += fadeDirection;
+    if (fadeLevel < 0)
+        fadeLevel = 0;
+    if (fadeLevel > 31) {
+        fadeLevel = 31;
+        if (gameState->won) {
+            levelHandler->loadLevel(new WinLevel(levelHandler, gameState));
+        } else if (player.getHealth() < 1) {
+            levelHandler->loadLevel(new IntroLevel(levelHandler, gameState));
         }
     }
 }
 
 void GameplayLevel::renderTopScreen() {
-    topScreenMap.render();
-    heartSprite.render();
-    healthDisplay.render();
-    juteSprite.render();
-    juteDisplay.render();
+    if (fadeLevel < 29) {
+        topScreenMap.render();
+        heartSprite.render();
+        healthDisplay.render();
+        juteSprite.render();
+        juteDisplay.render();
+    }
+    glPolyFmt(POLY_ALPHA(fadeLevel) | POLY_CULL_NONE | POLY_ID(10));
+    glBoxFilled(0, 0, 255, 191, RGB15(0, 0, 0));
 }
 
 void GameplayLevel::renderBottomScreen() {
-    bottomScreenMap.render(camera);
-    if (gameState->levelState != LevelState::SHOP) {
-        jamManager.render(camera);
-        zombieManager.render(camera);
-        juteManager.render(camera);
-        player.render(camera);
+    if (fadeLevel < 29) {
+        bottomScreenMap.render(camera);
+        if (gameState->levelState != LevelState::SHOP) {
+            jamManager.render(camera);
+            zombieManager.render(camera);
+            juteManager.render(camera);
+            player.render(camera);
+        }
+        bottomScreenMap.renderDarkness(camera);
+        glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_ID(0));
+        if (gameState->levelState != LevelState::SHOP) {
+            tutorialText.render();
+            tutorialText2.render();
+        } else {
+            shop.render();
+        }
     }
-    bottomScreenMap.renderDarkness(camera);
-    glPolyFmt(POLY_ALPHA(31) | POLY_CULL_NONE | POLY_ID(0));
-    if (gameState->levelState != LevelState::SHOP) {
-        tutorialText.render();
-        tutorialText2.render();
-    } else {
-        shop.render();
-    }
+    glPolyFmt(POLY_ALPHA(fadeLevel) | POLY_CULL_NONE | POLY_ID(10));
+    glBoxFilled(0, 0, 255, 191, RGB15(0, 0, 0));
 }

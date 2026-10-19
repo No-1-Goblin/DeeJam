@@ -5,7 +5,7 @@
 #include "InputHandler.h"
 #include "LevelHandler.h"
 #include "AudioHandler.h"
-#include "GameplayLevel.h"
+#include "IntroLevel.h"
 #include "GameState.h"
 
 // Level count
@@ -64,7 +64,7 @@ int main(void) {
 
 	GameState gameState;
 	// Load the level
-    levelHandler.setCurrentLevel(new GameplayLevel(&levelHandler, &gameState));
+    levelHandler.setCurrentLevel(new IntroLevel(&levelHandler, &gameState));
     levelHandler.getCurrentLevel()->load();
 	
 	while(pmMainLoop()) {

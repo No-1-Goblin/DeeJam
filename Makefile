@@ -6,7 +6,7 @@ ifeq ($(strip $(DEVKITARM)),)
 $(error "Please set DEVKITARM in your environment. export DEVKITARM=<path to>devkitARM")
 endif
 # These set the information text in the nds file
-GAME_TITLE     := Ice Maze Game
+GAME_TITLE     := Jute Jam Journalism Brains
 GAME_SUBTITLE1 := Harry Ingham
 GAME_SUBTITLE2 := https://www.no1gobl.in
 include $(DEVKITARM)/ds_rules
