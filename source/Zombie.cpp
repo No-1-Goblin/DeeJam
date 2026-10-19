@@ -23,7 +23,7 @@ bool Zombie::update(Tilemap* levelMap, Player* player) {
     if (sqrMagnitude < aggroRange * aggroRange)
         aggressive = true;
     if (aggressive || bounceTimer > 0) {
-        angle = (static_cast<int>(std::atan2(moveVector.y, moveVector.x) * 256) * 32768 / (static_cast<int>(6.28318530718 * 256))) & 32767;
+        angle = (static_cast<int>(std::atan2(moveVector.y, moveVector.x) * 256) * 32768 / 1608) & 32767;
         if (bounceTimer > 0) {
             bounceTimer--;
             moveVector = bounceVector;
