@@ -25,7 +25,7 @@ class Shop {
         int armourCost = 10;
         int damageCost = 10;
         int medkitCost = 20;
-        int newspaperCost = 200;
+        int newspaperCost = 150;
         bool isTutorial = false;
         bool boughtMedkit = false;
 };
