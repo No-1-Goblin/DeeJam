@@ -75,7 +75,7 @@ bool Zombie::update(Tilemap* levelMap, Player* player) {
     Vector2i positionRaw = getPositionRaw();
     collisionBox.left = positionRaw.x;
     collisionBox.top = positionRaw.y;
-    if (collisionBox.checkCollision(*player->getCollisionBox())) {
+    if (collisionBox.checkCollision(*player->getCollisionBox()) && strength != 0) {
         bounceTimer = 30;
         bounceVector = collisionBox.getCentre() - player->getCollisionBox()->getCentre();
         player->damage(strength + rand() % 11 - 5);

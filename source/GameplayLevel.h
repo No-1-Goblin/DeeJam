@@ -10,17 +10,21 @@
 #include "ZombieManager.h"
 #include "TextDisplay.h"
 #include "Font.h"
+#include "JuteManager.h"
+#include "GameState.h"
+#include "Shop.h"
 
 // GRIT generated files
 // Will show as error because they're generated at compile time
 #include "forest_tiles.h"
 #include "night_sky.h"
 #include "heart_sprite.h"
+#include "jute_ui_sprite.h"
 #include "font16x16.h"
 
 class GameplayLevel : public Level {
     public:
-        GameplayLevel(LevelHandler* levelHandler);
+        GameplayLevel(LevelHandler* levelHandler, GameState* state);
         ~GameplayLevel();
         void load() override;
         void unload() override;
@@ -29,15 +33,24 @@ class GameplayLevel : public Level {
         void renderTopScreen() override;
         void renderBottomScreen() override;
     protected:
+        GameState* gameState;
         Player player;
         Tilemap topScreenMap;
         RevealableTilemap bottomScreenMap;
         Camera camera;
         JamManager jamManager;
         ZombieManager zombieManager;
+        JuteManager juteManager;
         Sprite heartSprite;
         glImage heartTexture;
         int heartTextureID = -1;
         TextDisplay healthDisplay;
+        Sprite juteSprite;
+        glImage juteTexture;
+        int juteTextureID = -1;
+        TextDisplay juteDisplay;
+        TextDisplay tutorialText;
+        TextDisplay tutorialText2;
         Font font16x;
+        Shop shop;
 };

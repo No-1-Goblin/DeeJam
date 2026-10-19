@@ -8,8 +8,9 @@ Jam::~Jam() {
 
 }
 
-void Jam::load(glImage* jamTexture) {
+void Jam::load(glImage* jamTexture, GameState* gameState) {
     texture = jamTexture;
+    damage = 30 + gameState->damageUpgrades * 5;
     collisionBox.width = 8;
     collisionBox.height = 8;
     angle = rand() % INT32_MAX;

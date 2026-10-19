@@ -8,8 +8,10 @@ Player::~Player() {
 
 }
 
-void Player::load(Tilemap* tilemap) {
+void Player::load(Tilemap* tilemap, JuteManager* jManager, GameState* state) {
     levelMap = tilemap;
+    juteManager = jManager;
+    gameState = state;
     playerTexture.resize(4);
     textureID = glLoadTileSet(playerTexture.data(), 16, 16, 32, 32, GL_RGB256, TEXTURE_SIZE_32, TEXTURE_SIZE_32, GL_TEXTURE_WRAP_S|GL_TEXTURE_WRAP_T|TEXGEN_OFF|GL_TEXTURE_COLOR0_TRANSPARENT, player_spritePalLen, (u16*)player_spritePal, (u8*)player_spriteBitmap);
     texture = &playerTexture[0];
@@ -52,11 +54,19 @@ void Player::handleInput(InputHandler& inputHandler) {
         texture = &playerTexture[3];
         flipped = GL_FLIP_H;
     }
+    if (inputHandler.getKeysPressed() & KEY_A && gameState->medkits > 0 && health < 100) {
+        gameState->medkits--;
+        health += 50;
+        if (health > 100) {
+            health = 100;
+        }
+    }
 }
 
 bool Player::update() {
     handleMovement();
     revealTiles();
+    checkForJute();
     if (immunityFrames > 0)
         immunityFrames--;
     return (health > 0);
@@ -112,6 +122,17 @@ void Player::revealTiles() {
     for (int x = tilePos.x - 2; x <= tilePos.x + 2; x++) {
         for (int y = tilePos.y - 1; y <= tilePos.y + 1; y++) {
             revealableMap->revealTile(x, y);
+        }
+    }
+}
+
+void Player::checkForJute() {
+    std::vector<Jute>* spawnedJute = juteManager->getSpawnedJute();
+    for (int i = 0; i < spawnedJute->size(); i++) {
+        if (collisionBox.checkCollision(*spawnedJute->at(i).getCollisionBox())) {
+            gameState->juteCount += spawnedJute->at(i).getQuantity();
+            spawnedJute->erase(spawnedJute->begin() + i);
+            i--;
         }
     }
 }

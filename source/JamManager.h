@@ -12,7 +12,7 @@ class JamManager {
     public:
         JamManager();
         ~JamManager();
-        void load(Player* player, Tilemap* levelMap, ZombieManager* zombieManager);
+        void load(Player* player, Tilemap* levelMap, ZombieManager* zombieManager, GameState* state);
         void unload();
         void handleInput(InputHandler &inputHandler);
         void update();
@@ -21,6 +21,7 @@ class JamManager {
     protected:
         Player* player;
         Tilemap* levelMap;
+        GameState* gameState;
         ZombieManager* zombieManager;
         int textureID = -1;
         glImage jamTexture;

@@ -9,7 +9,7 @@ class Jam : public Sprite {
     public:
         Jam();
         ~Jam();
-        void load(glImage* jamTexture);
+        void load(glImage* jamTexture, GameState* gameState);
         bool update(Tilemap* levelMap, ZombieManager* zombieManager);
         void setDirection(Vector2i direction);
         void render(Camera &camera);

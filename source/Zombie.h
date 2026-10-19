@@ -14,6 +14,7 @@ class Zombie : public Sprite {
         bool update(Tilemap* levelMap, Player* player);
         void render(Camera &camera);
         void damage(int damage) {health -= damage;};
+        void makeStupid() {strength = 0; aggroRange = 0; deaggroRange = 0; angle = 16000;};
         BoundingBox* getCollisionBox() {return &collisionBox;};
     protected:
         int angle = 0;
